@@ -28,6 +28,10 @@
                     </header>
 
                     <sheet>
+                        <!-- Con `active` en la vista el menú Acción ofrece Archivar / Desarchivar -->
+                        <field name="active" invisible="1"/>
+                        <widget name="web_ribbon" title="Archivado" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
                         <!-- Campos Nombre y Apellido -->
                         <group>
                             <group>
