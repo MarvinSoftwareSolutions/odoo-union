@@ -408,12 +408,11 @@ class Affiliate(models.Model):
         return recipients
 
     def action_archive(self):
-        log.info(self.env.user.groups_id)
-        if not self.env.user.has_group('affiliation.group_affiliation_admin'):
+        if not self.env.user.has_group('union_affiliation.group_affiliation_admin'):
             raise UserError(_("Admin affiliation permission is required to archive records."))
         return super().action_archive()
 
     def action_unarchive(self):
-        if not self.env.user.has_group('affiliation.group_affiliation_admin'):
+        if not self.env.user.has_group('union_affiliation.group_affiliation_admin'):
             raise UserError(_("Admin affiliation permission is required to unarchive records."))
         return super().action_unarchive()
